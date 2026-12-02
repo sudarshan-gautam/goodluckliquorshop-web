@@ -178,6 +178,17 @@ code { color: var(--gold); }
 }
 .about-card p { font-size: 14.5px; line-height: 1.65; }
 
+.legal-banner {
+  background: rgba(212, 175, 106, 0.1);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.legal-banner strong { color: var(--gold); margin-right: 6px; }
+
 .location-card {
   display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px;
   background: var(--surface); border: 1px solid var(--border);
@@ -255,6 +266,17 @@ code { color: var(--gold); }
   font-size: 28px; margin: 0 0 12px;
 }
 .about-card p { font-size: 14.5px; line-height: 1.65; }
+
+.legal-banner {
+  background: rgba(212, 175, 106, 0.1);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.legal-banner strong { color: var(--gold); margin-right: 6px; }
 
 .location-card { grid-template-columns: 1fr; }
   .nav-links { display: none; }
