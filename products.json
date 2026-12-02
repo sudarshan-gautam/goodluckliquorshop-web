@@ -1,0 +1,20 @@
+[
+  { "id": "beer-golden-lager", "category": "Beer", "name": "Golden Lager", "size": "650 ml", "price": 380, "tag": "Chilled" },
+  { "id": "beer-strong-premium", "category": "Beer", "name": "Strong Premium Beer", "size": "500 ml can", "price": 320, "tag": "Can" },
+  { "id": "beer-wheat-craft", "category": "Beer", "name": "Wheat Craft Beer", "size": "330 ml", "price": 280, "tag": "Craft" },
+  { "id": "wine-cabernet-red", "category": "Wine", "name": "Cabernet Red Wine", "size": "750 ml", "price": 1650, "tag": "Red" },
+  { "id": "wine-chardonnay-white", "category": "Wine", "name": "Chardonnay White Wine", "size": "750 ml", "price": 1650, "tag": "White" },
+  { "id": "wine-sparkling-rose", "category": "Wine", "name": "Sparkling Rosé", "size": "750 ml", "price": 2200, "tag": "Sparkling" },
+  { "id": "hard-12yr-scotch", "category": "Hard Drinks", "name": "12 Year Scotch Whisky", "size": "750 ml", "price": 5400, "tag": "Whisky" },
+  { "id": "hard-classic-vodka", "category": "Hard Drinks", "name": "Classic Vodka", "size": "750 ml", "price": 1900, "tag": "Vodka" },
+  { "id": "hard-dark-rum", "category": "Hard Drinks", "name": "Dark Rum", "size": "750 ml", "price": 1600, "tag": "Rum" },
+  { "id": "hard-london-gin", "category": "Hard Drinks", "name": "London Dry Gin", "size": "750 ml", "price": 2300, "tag": "Gin" },
+  { "id": "juice-fresh-orange", "category": "Juice", "name": "Fresh Orange Juice", "size": "1 L", "price": 220, "tag": "Mixer" },
+  { "id": "juice-mango", "category": "Juice", "name": "Mango Juice", "size": "1 L", "price": 200, "tag": "Mixer" },
+  { "id": "water-mineral", "category": "Water", "name": "Mineral Water", "size": "1 L", "price": 30, "tag": "Cold" },
+  { "id": "water-soda", "category": "Water", "name": "Soda Water", "size": "750 ml", "price": 60, "tag": "Mixer" },
+  { "id": "noodles-spicy-pack", "category": "Noodles", "name": "Spicy Instant Noodles", "size": "Pack of 5", "price": 150, "tag": "Snack" },
+  { "id": "noodles-chicken-cup", "category": "Noodles", "name": "Chicken Cup Noodles", "size": "Cup", "price": 80, "tag": "Snack" },
+  { "id": "chips-salted-potato", "category": "Chips", "name": "Salted Potato Chips", "size": "Large pack", "price": 100, "tag": "Snack" },
+  { "id": "chips-masala", "category": "Chips", "name": "Masala Chips", "size": "Large pack", "price": 100, "tag": "Snack" }
+]
