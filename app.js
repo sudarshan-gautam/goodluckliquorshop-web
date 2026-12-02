@@ -80,7 +80,11 @@ function renderProducts() {
     card.innerHTML = `
       <div class="card-visual">
         <span class="card-tag">${p.tag || p.category}</span>
-        ${ICON_SVG[p.category] || ICON_SVG.Beer}
+        ${
+          p.image
+            ? `<img class="card-img" src="${p.image}" alt="${p.name} (${p.size})" loading="lazy" />`
+            : ICON_SVG[p.category] || ICON_SVG.Beer
+        }
       </div>
       <div class="card-cat">${p.category}</div>
       <div class="card-title">${p.name}</div>
