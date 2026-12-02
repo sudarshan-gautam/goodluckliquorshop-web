@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -90,6 +90,45 @@
   <main>
     <section class="hero">
       <div class="hero-glow"></div>
+      <div class="hero-pour" aria-hidden="true">
+        <svg viewBox="0 0 320 340" width="320" height="340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pourGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7e6c4"/>
+              <stop offset="55%" stop-color="#e5c99b"/>
+              <stop offset="100%" stop-color="#b98b42"/>
+            </linearGradient>
+            <clipPath id="glassClip">
+              <path d="M96 142 L204 142 L188 296 C187 306 179 312 169 312 L131 312 C121 312 113 306 112 296 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Tilted Bottle Neck -->
+          <g class="pour-bottle">
+            <rect x="206" y="18" width="64" height="32" rx="6" transform="rotate(-38 238 34)" fill="#1c1812" stroke="url(#pourGold)" stroke-width="3"/>
+            <path d="M188 54 L224 24 L236 38 L200 68 Z" fill="#231e16" stroke="url(#pourGold)" stroke-width="3"/>
+          </g>
+
+          <!-- Flowing Golden Pour Stream -->
+          <path class="pour-stream" d="M192 58 Q164 115 154 245" fill="none" stroke="url(#pourGold)" stroke-width="9" stroke-linecap="round"/>
+          <path class="pour-stream-inner" d="M192 58 Q164 115 154 245" fill="none" stroke="#fff6e3" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10"/>
+
+          <!-- Liquid & Rising Bubbles inside Glass -->
+          <g clip-path="url(#glassClip)">
+            <rect class="pour-liquid" x="88" y="166" width="124" height="156" fill="url(#pourGold)" opacity="0.88"/>
+            <ellipse class="pour-foam" cx="150" cy="166" rx="56" ry="10" fill="#faf0dc"/>
+            <circle class="bubble b1" cx="128" cy="295" r="3.5" fill="#fff7e6"/>
+            <circle class="bubble b2" cx="150" cy="300" r="4.5" fill="#fff7e6"/>
+            <circle class="bubble b3" cx="170" cy="292" r="3" fill="#fff7e6"/>
+            <circle class="bubble b4" cx="140" cy="285" r="2.8" fill="#fff7e6"/>
+            <circle class="bubble b5" cx="162" cy="298" r="3.8" fill="#fff7e6"/>
+          </g>
+
+          <!-- Crystal Glass Outline -->
+          <path d="M94 140 L206 140 L189 296 C188 307 180 314 169 314 L131 314 C120 314 112 307 111 296 Z" fill="none" stroke="url(#pourGold)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M114 156 L124 290" stroke="#fff5df" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="container hero-inner">
         <p class="eyebrow">GOOD LUCK LIQUOR SHOP · DIBYA MARG, KATHMANDU</p>
         <h1>Good Drinks, Great Snacks, Better Moments with Friends!</h1>
