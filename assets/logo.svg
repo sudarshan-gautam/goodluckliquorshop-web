@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#221e17"/>
+      <stop offset="100%" stop-color="#0c0b09"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e6c4"/>
+      <stop offset="50%" stop-color="#e5c99b"/>
+      <stop offset="100%" stop-color="#b98b42"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c59b52"/>
+      <stop offset="100%" stop-color="#8b6528"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Espresso Background -->
+  <circle cx="256" cy="256" r="248" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#e5c99b" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Subtle Starlight Sparkles -->
+  <path d="M126 146 L132 162 L148 168 L132 174 L126 190 L120 174 L104 168 L120 162 Z" fill="url(#goldGrad)" opacity="0.9"/>
+  <path d="M388 122 L392 134 L404 138 L392 142 L388 154 L384 142 L372 138 L384 134 Z" fill="url(#goldGrad)" opacity="0.85"/>
+  <circle cx="372" cy="240" r="4.5" fill="#f3dfb9" opacity="0.7"/>
+  <circle cx="144" cy="264" r="3.5" fill="#f3dfb9" opacity="0.6"/>
+
+  <!-- Crossed Fingers "Good Luck" Hand Gesture -->
+  <g stroke="url(#goldGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Middle finger (behind, angled slightly left) -->
+    <path d="M254 240 L226 118 C222 100 248 94 254 112 L276 232" fill="#181510"/>
+    <!-- Index finger (front, crossing right-to-left over middle finger) -->
+    <path d="M214 246 L278 124 C287 107 312 119 303 136 L248 250" fill="#1c1812"/>
+    <!-- Ring & pinky curled fingers -->
+    <path d="M286 236 C308 228 326 244 318 266 C312 282 292 286 280 278" fill="#181510"/>
+    <path d="M310 264 C330 260 344 276 336 296 C330 310 310 312 298 304" fill="#181510"/>
+    <!-- Palm & Wrist -->
+    <path d="M196 254 C180 284 182 332 204 362 C222 386 226 402 226 418 L302 418 C302 396 312 372 326 346 C336 328 340 308 334 294" fill="#15120e"/>
+    <!-- Thumb tucked cleanly across palm -->
+    <path d="M188 292 C194 256 226 244 254 258 C274 268 276 294 256 306 C238 316 214 312 204 300" fill="#1c1812"/>
+  </g>
+
+  <!-- Golden Four-Leaf Clover Accent at Wrist -->
+  <g transform="translate(264, 376) scale(0.85)" fill="url(#goldGrad)">
+    <circle cx="-10" cy="-10" r="9"/>
+    <circle cx="10" cy="-10" r="9"/>
+    <circle cx="-10" cy="10" r="9"/>
+    <circle cx="10" cy="10" r="9"/>
+    <path d="M0 12 Q2 26 -8 32" stroke="url(#goldDark)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
