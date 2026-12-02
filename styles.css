@@ -1,15 +1,16 @@
 :root {
-  --bg: #07130e;
-  --bg-soft: #0c1d16;
-  --surface: #0f241b;
-  --surface-hover: #142f24;
-  --border: rgba(230, 179, 85, 0.18);
-  --border-strong: rgba(230, 179, 85, 0.42);
-  --text: #f6f2e9;
-  --muted: #a6b7ae;
-  --gold: #e6b355;
-  --gold-bright: #f4c974;
-  --gold-soft: rgba(230, 179, 85, 0.14);
+  --bg: #0c0b09;
+  --bg-soft: #12100d;
+  --surface: #181612;
+  --surface-hover: #201d17;
+  --border: rgba(229, 201, 155, 0.16);
+  --border-strong: rgba(229, 201, 155, 0.42);
+  --text: #faf6f2;
+  --muted: #b2aca2;
+  --gold: #e5c99b;
+  --gold-bright: #f3dfb9;
+  --gold-grad: linear-gradient(135deg, #f3dfb9, #c59b52);
+  --gold-soft: rgba(212, 175, 106, 0.15);
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +29,7 @@ code { color: var(--gold); }
 
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(7, 19, 14, 0.9);
+  background: rgba(12, 11, 9, 0.9);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -49,8 +50,8 @@ code { color: var(--gold); }
 .nav-links a:hover { color: var(--gold); }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: #12100a; border: none; border-radius: 999px;
+  background: var(--gold-grad);
+  color: #19140b; border: none; border-radius: 999px;
   padding: 9px 18px; font-weight: 700; font-size: 13px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
@@ -67,8 +68,8 @@ code { color: var(--gold); }
 .hero {
   position: relative; overflow: hidden;
   padding: 72px 0 60px;
-  background: radial-gradient(circle at 20% 20%, rgba(230, 179, 85, 0.14), transparent 55%),
-              linear-gradient(180deg, #0b1c15 0%, var(--bg) 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(212, 175, 106, 0.15), transparent 55%),
+              linear-gradient(180deg, #15130f 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 }
 .eyebrow {
@@ -184,7 +185,7 @@ code { color: var(--gold); }
 }
 
 .footer {
-  border-top: 1px solid var(--border); background: #050f0b;
+  border-top: 1px solid var(--border); background: #0a0907;
   padding: 42px 0 24px;
 }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
