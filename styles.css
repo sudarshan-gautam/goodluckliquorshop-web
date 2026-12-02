@@ -223,6 +223,11 @@ code { color: var(--gold); }
 }
 .faq-list details[open] summary { color: var(--gold); margin-bottom: 6px; }
 .faq-list p { margin: 0; font-size: 13.5px; }
+.seo-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.seo-tags span {
+  font-size: 11.5px; color: var(--muted); background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+}
 
 .legal-banner {
   background: rgba(212, 175, 106, 0.1);
@@ -321,6 +326,11 @@ code { color: var(--gold); }
 }
 .faq-list details[open] summary { color: var(--gold); margin-bottom: 6px; }
 .faq-list p { margin: 0; font-size: 13.5px; }
+.seo-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.seo-tags span {
+  font-size: 11.5px; color: var(--muted); background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+}
 
 .legal-banner {
   background: rgba(212, 175, 106, 0.1);
