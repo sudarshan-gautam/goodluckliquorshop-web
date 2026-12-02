@@ -3,17 +3,14 @@ const SHOP_WHATSAPP = '9779860606735';
 const ICON_SVG = {
   Beer: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 3 11 3s2 .5 3 .5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg>`,
   Wine: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M7 2h10l-1 8a4 4 0 0 1-8 0L7 2Z"/><path d="M7.5 6h9"/></svg>`,
-  'Hard Drinks': `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M10 2h4"/><path d="M11 2v3l-4 3v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8l-4-3V2"/><path d="M7 13h10"/></svg>`,
-  Juice: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M8 2h8l1 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6l1-4Z"/><path d="M7 10h10"/></svg>`,
-  Water: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
-  Noodles: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 12V5"/><path d="M11 12V4"/><path d="M15 12V6"/><path d="M9 20h6"/></svg>`,
-  Chips: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>`
+  'Hard Drinks': `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e6b355" stroke-width="1.6"><path d="M10 2h4"/><path d="M11 2v3l-4 3v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8l-4-3V2"/><path d="M7 13h10"/></svg>`
 };
 
 let products = [];
 let activeCategory = 'All';
 let searchQuery = '';
-let cart = JSON.parse(localStorage.getItem('gl_cart') || '{}');
+let selectedVariants = {};
+let cart = JSON.parse(localStorage.getItem('gl_cart_v2') || '{}');
 
 const productGrid = document.getElementById('productGrid');
 const categoryTabs = document.getElementById('categoryTabs');
@@ -30,15 +27,24 @@ function showToast(msg) {
   window._tTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
+function getActiveVariant(p) {
+  const idx = selectedVariants[p.id] || 0;
+  return p.variants[idx] || p.variants[0];
+}
+
+function cartKey(id, label) {
+  return `${id}::${label}`;
+}
+
 function saveCart() {
-  localStorage.setItem('gl_cart', JSON.stringify(cart));
+  localStorage.setItem('gl_cart_v2', JSON.stringify(cart));
   updateCartUI();
 }
 
-function addQty(id, delta) {
-  const next = (cart[id] || 0) + delta;
-  if (next <= 0) delete cart[id];
-  else cart[id] = next;
+function addQty(key, delta) {
+  const next = (cart[key] || 0) + delta;
+  if (next <= 0) delete cart[key];
+  else cart[key] = next;
   saveCart();
   renderProducts();
 }
@@ -74,44 +80,69 @@ function renderProducts() {
   }
 
   for (const p of list) {
-    const qty = cart[p.id] || 0;
+    const activeV = getActiveVariant(p);
+    const key = cartKey(p.id, activeV.label);
+    const qty = cart[key] || 0;
     const card = document.createElement('article');
     card.className = 'card';
+
+    const variantsHtml =
+      p.variants.length > 1
+        ? `<div class="variant-row">
+            ${p.variants
+              .map(
+                (v, i) =>
+                  `<button type="button" class="v-pill${v.label === activeV.label ? ' active' : ''}" data-v="${i}">${v.label}</button>`
+              )
+              .join('')}
+          </div>`
+        : `<div class="card-size">${activeV.label}</div>`;
+
     card.innerHTML = `
       <div class="card-visual">
         <span class="card-tag">${p.tag || p.category}</span>
         ${
           p.image
-            ? `<img class="card-img" src="${p.image}" alt="${p.name} (${p.size})" loading="lazy" />`
+            ? `<img class="card-img" src="${p.image}" alt="${p.name} (${activeV.label})" loading="lazy" />`
             : ICON_SVG[p.category] || ICON_SVG.Beer
         }
       </div>
       <div class="card-cat">${p.category}</div>
       <div class="card-title">${p.name}</div>
-      <div class="card-size">${p.size}</div>
+      ${variantsHtml}
       <div class="card-foot">
-        <span class="price">Rs. ${p.price.toLocaleString()}</span>
+        <span class="price">Rs. ${activeV.price.toLocaleString()}</span>
         ${
           qty > 0
             ? `<div class="qty-box">
-                <button type="button" data-dec="${p.id}">−</button>
+                <button type="button" data-dec="${key}">−</button>
                 <span>${qty}</span>
-                <button type="button" data-inc="${p.id}">+</button>
+                <button type="button" data-inc="${key}">+</button>
               </div>`
-            : `<button type="button" class="btn-gold" style="padding:6px 14px;font-size:12px;" data-inc="${p.id}">Add</button>`
+            : `<button type="button" class="btn-gold" style="padding:6px 14px;font-size:12px;" data-inc="${key}">Add</button>`
         }
       </div>`;
-    card.querySelectorAll('[data-inc]').forEach((b) => (b.onclick = () => addQty(p.id, 1)));
-    card.querySelectorAll('[data-dec]').forEach((b) => (b.onclick = () => addQty(p.id, -1)));
+
+    card.querySelectorAll('[data-v]').forEach((b) => {
+      b.onclick = () => {
+        selectedVariants[p.id] = Number(b.dataset.v);
+        renderProducts();
+      };
+    });
+    card.querySelectorAll('[data-inc]').forEach((b) => (b.onclick = () => addQty(b.dataset.inc, 1)));
+    card.querySelectorAll('[data-dec]').forEach((b) => (b.onclick = () => addQty(b.dataset.dec, -1)));
     productGrid.appendChild(card);
   }
 }
 
 function getCartEntries() {
   return Object.entries(cart)
-    .map(([id, qty]) => {
+    .map(([key, qty]) => {
+      const [id, label] = key.split('::');
       const prod = products.find((p) => p.id === id);
-      return prod ? { ...prod, qty, lineTotal: prod.price * qty } : null;
+      if (!prod) return null;
+      const v = prod.variants.find((x) => x.label === label) || prod.variants[0];
+      return { key, name: prod.name, label: v.label, price: v.price, qty, lineTotal: v.price * qty };
     })
     .filter(Boolean);
 }
@@ -135,15 +166,15 @@ function updateCartUI() {
     row.innerHTML = `
       <div>
         <strong>${e.name}</strong>
-        <div class="muted small">${e.size} · Rs. ${e.price} × ${e.qty}</div>
+        <div class="muted small">${e.label} · Rs. ${e.price} × ${e.qty}</div>
       </div>
       <div class="qty-box">
-        <button type="button" data-dec="${e.id}">−</button>
+        <button type="button" data-dec="${e.key}">−</button>
         <span>${e.qty}</span>
-        <button type="button" data-inc="${e.id}">+</button>
+        <button type="button" data-inc="${e.key}">+</button>
       </div>`;
-    row.querySelector('[data-inc]').onclick = () => addQty(e.id, 1);
-    row.querySelector('[data-dec]').onclick = () => addQty(e.id, -1);
+    row.querySelector('[data-inc]').onclick = () => addQty(e.key, 1);
+    row.querySelector('[data-dec]').onclick = () => addQty(e.key, -1);
     cartItemsEl.appendChild(row);
   }
 }
@@ -158,7 +189,7 @@ function buildOrderMessage() {
 
   const lines = [
     '*New Order — Good Luck Liquor Shop*',
-    ...entries.map((e) => `• ${e.name} (${e.size}) × ${e.qty} = Rs. ${e.lineTotal}`),
+    ...entries.map((e) => `• ${e.name} (${e.label}) × ${e.qty} = Rs. ${e.lineTotal}`),
     `*Total: Rs. ${total.toLocaleString()}*`,
     '',
     `Name: ${name || '-'}`,
