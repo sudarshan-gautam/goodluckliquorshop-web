@@ -152,6 +152,8 @@ function updateCartUI() {
   const count = entries.reduce((s, e) => s + e.qty, 0);
   const total = entries.reduce((s, e) => s + e.lineTotal, 0);
   cartCountEl.textContent = count;
+  const bCount = document.getElementById('bottomCartCount');
+  if (bCount) bCount.textContent = count;
   cartTotalEl.textContent = total.toLocaleString();
 
   cartItemsEl.innerHTML = '';
@@ -206,6 +208,8 @@ document.getElementById('searchInput').oninput = (e) => {
   renderProducts();
 };
 document.getElementById('cartBtn').onclick = () => overlay.classList.add('show');
+const bCartBtn = document.getElementById('bottomCartBtn');
+if (bCartBtn) bCartBtn.onclick = () => overlay.classList.add('show');
 document.getElementById('closeDrawer').onclick = () => overlay.classList.remove('show');
 overlay.onclick = (e) => {
   if (e.target === overlay) overlay.classList.remove('show');
